@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>樱花飘落</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Microsoft YaHei', sans-serif;
+            perspective: 1200px;
+        }
+        
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('bg.png');
+            background-size: cover;
+            background-position: center;
+            filter: blur(5px);
+            z-index: 0;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .container {
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            perspective: 1000px;
+            transition: box-shadow 0.3s ease;
+            padding: 40px;
+            animation: slideIn 1s ease-out;
+            will-change: transform;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container:hover {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .text {
+            font-size: 5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-weight: bold;
+            line-height: 1.2;
+            animation: fadeIn 1.2s ease-out 0.3s backwards;
+        }
+
+        .flower-icon {
+            font-size: 3rem;
+            margin-left: 10px;
+            vertical-align: middle;
+            display: inline-block;
+            animation: rotate 6s linear infinite;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .petal {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.2));
+        }
+
+        /* 5种花瓣动画 */
+        .petal.type-1 {
+            animation: fallSway1 8s linear infinite;
+        }
+
+        .petal.type-2 {
+            animation: fallSway2 10s linear infinite;
+        }
+
+        .petal.type-3 {
+            animation: fallSway3 9s linear infinite;
+        }
+
+        .petal.type-4 {
+            animation: fallSway4 11s linear infinite;
+        }
+
+        .petal.type-5 {
+            animation: fallSway5 7s linear infinite;
+        }
+
+        @keyframes fallSway1 {
+            0% {
+                transform: translateY(-100px) translateX(0px) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            15% {
+                transform: translateY(15vh) translateX(30px) rotate(45deg) scale(1.1);
+            }
+            50% {
+                transform: translateY(50vh) translateX(-20px) rotate(180deg) scale(0.9);
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(120vh) translateX(10px) rotate(360deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fallSway2 {
+            0% {
+                transform: translateY(-100px) translateX(0px) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            20% {
+                transform: translateY(20vh) translateX(-25px) rotate(-30deg) scale(1.05);
+            }
+            50% {
+                transform: translateY(50vh) translateX(35px) rotate(170deg) scale(0.95);
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(120vh) translateX(-15px) rotate(360deg) scale(0.7);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fallSway3 {
+            0% {
+                transform: translateY(-100px) translateX(0px) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            25% {
+                transform: translateY(25vh) translateX(40px) rotate(60deg) scale(1.08);
+            }
+            50% {
+                transform: translateY(50vh) translateX(-30px) rotate(190deg) scale(0.92);
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(120vh) translateX(25px) rotate(360deg) scale(0.85);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fallSway4 {
+            0% {
+                transform: translateY(-100px) translateX(0px) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            30% {
+                transform: translateY(30vh) translateX(-35px) rotate(-60deg) scale(1.03);
+            }
+            50% {
+                transform: translateY(50vh) translateX(20px) rotate(160deg) scale(0.98);
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(120vh) translateX(-20px) rotate(360deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fallSway5 {
+            0% {
+                transform: translateY(-100px) translateX(0px) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            20% {
+                transform: translateY(18vh) translateX(25px) rotate(40deg) scale(1.1);
+            }
+            50% {
+                transform: translateY(50vh) translateX(-25px) rotate(200deg) scale(0.88);
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(120vh) translateX(15px) rotate(360deg) scale(0.75);
+                opacity: 0;
+            }
+        }
+
+        .gyro-button {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #ff6b9d, #ffa6c1);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .gyro-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .gyro-button:active {
+            transform: scale(0.95);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .text {
+                font-size: 2.5rem;
+            }
+
+            .flower-icon {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .gyro-button {
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .text {
+                font-size: 1.8rem;
+            }
+
+            .flower-icon {
+                font-size: 1.5rem;
+                margin-left: 5px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .gyro-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 16px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="container" id="mainContainer">
+        <div class="text">XXX，下花花了！！！<span class="flower-icon">✿</span></div>
+    </div>
+    <button class="gyro-button" id="gyroButton">📱 启用陀螺仪效果</button>
+
+    <script>
+        // ==================== 花瓣创建和动画 ====================
+        const petalSymbols = ['✿', '❀', '✾', '✻', '❁'];
+        const petalColors = [
+            'linear-gradient(135deg, #ff6b9d, #ffa6c1)',
+            'linear-gradient(135deg, #ff85b3, #ffb3d9)',
+            'linear-gradient(135deg, #ff5a8c, #ff9bb5)',
+            'linear-gradient(135deg, #ff9ecb, #ffcae0)',
+            'linear-gradient(135deg, #ff7aad, #ffb0d2)'
+        ];
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+
+            // 随机选择花瓣类型（5种）
+            const petalType = Math.floor(Math.random() * 5) + 1;
+            petal.classList.add(`type-${petalType}`);
+            petal.textContent = petalSymbols[petalType - 1];
+
+            // 随机位置
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.top = '-50px';
+
+            // 随机大小
+            const size = Math.random() * 12 + 18;
+            petal.style.fontSize = size + 'px';
+
+            // 随机颜色
+            const colorIndex = Math.floor(Math.random() * petalColors.length);
+            petal.style.color = ['#ff6b9d', '#ff85b3', '#ff5a8c', '#ff9ecb', '#ff7aad'][colorIndex];
+
+            // 随机透明度
+            petal.style.opacity = Math.random() * 0.4 + 0.5;
+
+            // 随机动画延迟
+            const delay = Math.random() * 3;
+            petal.style.animationDelay = delay + 's';
+
+            // 添加到页面
+            document.body.appendChild(petal);
+
+            // 移除旧的花瓣，保持性能
+            if (document.querySelectorAll('.petal').length > 150) {
+                const petals = document.querySelectorAll('.petal');
+                petals[0].remove();
+            }
+        }
+
+        // 定时创建花瓣
+        setInterval(createPetal, 80);
+
+        // 立即创建一些花瓣
+        for (let i = 0; i < 30; i++) {
+            setTimeout(createPetal, i * 50);
+        }
+
+        // ==================== 3D 鼠标倾斜效果 ====================
+        const container = document.getElementById('mainContainer');
+        const sensitivity = 15; // 灵敏度
+
+        function handleMouseMove(event) {
+            // 只在桌面设备且未启用陀螺仪时应用
+            if (!isGyroEnabled && window.innerWidth > 768) {
+                const rect = container.getBoundingClientRect();
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = (y - centerY) / centerY * sensitivity;
+                const rotateY = -(x - centerX) / centerX * sensitivity;
+
+                container.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            }
+        }
+
+        function handleMouseLeave() {
+            if (!isGyroEnabled) {
+                container.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            }
+        }
+
+        container.addEventListener('mousemove', handleMouseMove);
+        container.addEventListener('mouseleave', handleMouseLeave);
+
+        // ==================== 悬停增强效果 ====================
+        container.addEventListener('mouseenter', function() {
+            if (!isGyroEnabled && window.innerWidth > 768) {
+                container.style.filter = 'brightness(1.1)';
+            }
+        });
+
+        container.addEventListener('mouseleave', function() {
+            container.style.filter = 'brightness(1)';
+        });
+
+        // ==================== 陀螺仪支持 ====================
+        let isGyroEnabled = false;
+        const gyroButton = document.getElementById('gyroButton');
+        let lastAlpha = 0, lastBeta = 0, lastGamma = 0;
+
+        // 检测是否是移动设备
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        // 检查是否支持DeviceOrientation事件
+        function supportsDeviceOrientation() {
+            return window.DeviceOrientationEvent !== undefined;
+        }
+
+        // 初始化陀螺仪
+        async function initGyro() {
+            // iOS 13+ 需要请求权限
+            if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                try {
+                    const permission = await DeviceOrientationEvent.requestPermission();
+                    if (permission === 'granted') {
+                        enableGyro();
+                    }
+                } catch (error) {
+                    console.log('陀螺仪权限被拒绝:', error);
+                }
+            } else if (typeof DeviceOrientationEvent !== 'undefined') {
+                // Android 和其他设备
+                enableGyro();
+            }
+        }
+
+        function enableGyro() {
+            isGyroEnabled = true;
+            gyroButton.textContent = '✓ 陀螺仪已启用';
+            gyroButton.style.background = 'linear-gradient(135deg, #7bed9f, #a8edea)';
+
+            window.addEventListener('deviceorientation', handleDeviceOrientation);
+        }
+
+        function handleDeviceOrientation(event) {
+            const alpha = event.alpha || 0; // Z 轴旋转
+            const beta = event.beta || 0;   // X 轴旋转（pitch）
+            const gamma = event.gamma || 0; // Y 轴旋转（roll）
+
+            // 限制范围
+            const betaLimited = Math.max(-30, Math.min(30, beta));
+            const gammaLimited = Math.max(-30, Math.min(30, gamma));
+
+            // 应用3D变换
+            const rotateX = betaLimited * 0.5;
+            const rotateY = gammaLimited * 0.5;
+
+            container.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+            lastAlpha = alpha;
+            lastBeta = beta;
+            lastGamma = gamma;
+        }
+
+        // 禁用陀螺仪
+        function disableGyro() {
+            isGyroEnabled = false;
+            gyroButton.textContent = '📱 启用陀螺仪效果';
+            gyroButton.style.background = 'linear-gradient(135deg, #ff6b9d, #ffa6c1)';
+            window.removeEventListener('deviceorientation', handleDeviceOrientation);
+            container.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+        }
+
+        // 陀螺仪按钮事件
+        gyroButton.addEventListener('click', function() {
+            if (isGyroEnabled) {
+                disableGyro();
+            } else {
+                initGyro();
+            }
+        });
+
+        // 在移动设备上显示陀螺仪按钮
+        if (isMobileDevice() && supportsDeviceOrientation()) {
+            gyroButton.style.display = 'block';
+        }
+
+        // 处理页面可见性变化
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden && isGyroEnabled) {
+                // 页面隐藏时移除陀螺仪监听
+                window.removeEventListener('deviceorientation', handleDeviceOrientation);
+            } else if (!document.hidden && isGyroEnabled) {
+                // 页面显示时重新添加陀螺仪监听
+                window.addEventListener('deviceorientation', handleDeviceOrientation);
+            }
+        });
+
+        // 防止过度触发鼠标事件
+        let mouseTimeout;
+        const originalMouseMove = handleMouseMove;
+        const throttledMouseMove = function(event) {
+            if (!mouseTimeout) {
+                originalMouseMove(event);
+                mouseTimeout = setTimeout(() => {
+                    mouseTimeout = null;
+                }, 16);
+            }
+        };
+        container.removeEventListener('mousemove', handleMouseMove);
+        container.addEventListener('mousemove', throttledMouseMove);
+    </script>
+</body>
+</html>
